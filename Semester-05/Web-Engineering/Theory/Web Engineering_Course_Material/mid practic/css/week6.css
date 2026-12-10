@@ -1,0 +1,232 @@
+/* ============================================================
+   WEEK 6 (Lectures 16–18):
+   CSS Grid (Line placement, Template Areas, auto-fit vs auto-fill, implicit),
+   Transitions, Transforms, @keyframes Animations, Performance & Reduced Motion
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f6f8;
+    color: #172633;
+    padding: 20px;
+}
+
+header, main { max-width: 1020px; margin: 0 auto 20px; }
+header { background: #123b5d; color: #fff; padding: 20px; border-radius: 12px; }
+header a { color: #ffd6a3; }
+section { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 12px; border: 1px solid #d9e2ec; }
+h2 { color: #123b5d; margin-top: 0; }
+
+/* ============================================================
+   1. GRID LINE-BASED PLACEMENT (matches index.html & Week 06 slides)
+   Grid lines start at 1. grid-column: 1 / 3 spans from line 1 to line 3 (2 columns).
+   ============================================================ */
+.grid-line-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr; /* Fixed 200px + remaining fraction */
+    /* Named grid lines syntax also taught in Week 06_Grid_Transition_Animation.pptx: */
+    grid-template-rows: [row1-start] 65px [row2-start] 120px [row3-start] 60px [end];
+    gap: 10px; /* Modern shorthand (legacy: grid-gap, grid-column-gap, grid-row-gap) */
+    /* Implicit tracks when items overflow explicit grid: */
+    grid-auto-rows: 60px;
+    grid-auto-columns: 120px;
+    grid-auto-flow: row;
+}
+.gl-box { padding: 14px; text-align: center; font-weight: 700; color: #fff; border-radius: 6px; }
+.gl-header {
+    grid-column: 1 / 3; /* Shorthand for grid-column-start: 1; grid-column-end: 3; */
+    grid-row: 1 / 2;    /* Shorthand for grid-row-start: 1; grid-row-end: 2; */
+    background: steelblue;
+}
+.gl-sidebar { background: orange; color: #172633; }
+.gl-main    { background: #2a9d8f; }
+.gl-footer  { grid-column: 1 / 3; background: tomato; }
+
+/* ============================================================
+   2. NAMED GRID TEMPLATE AREAS (Lecture 16)
+   ============================================================ */
+.grid-area-layout {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    grid-template-areas:
+        "sidebar header"
+        "sidebar main"
+        "sidebar footer";
+    gap: 10px;
+    margin-top: 12px;
+}
+.ga-sidebar { grid-area: sidebar; background: #123b5d; color: #fff; padding: 14px; border-radius: 6px; }
+.ga-header  { grid-area: header;  background: #2e75b6; color: #fff; padding: 14px; border-radius: 6px; }
+.ga-main    { grid-area: main;    background: #eaf3f8; padding: 14px; border-radius: 6px; }
+.ga-footer  { grid-area: footer;  background: #176b87; color: #fff; padding: 14px; border-radius: 6px; }
+
+/* ============================================================
+   3. auto-fit vs auto-fill + RESPONSIVE PHOTO GALLERY
+   auto-fit: collapses empty tracks & STRETCHES existing items.
+   auto-fill: reserves empty tracks even when row has few items.
+   ============================================================ */
+.grid-fit  { display: grid; grid-template-columns: repeat(auto-fit,  minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.grid-fill { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.track-card { padding: 16px; background: #2e75b6; color: #fff; text-align: center; border-radius: 6px; }
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+.gallery img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover; /* Fills grid cell cleanly without aspect-ratio distortion */
+    border-radius: 8px;
+}
+
+/* ============================================================
+   4. TRANSITIONS & TRANSFORMS (Lecture 17)
+   - Place transition on BASE selector, not only on :hover!
+   - Avoid transition: all; cannot interpolate display: none.
+   - Combine multiple transforms in ONE declaration (separate lines overwrite!).
+   ============================================================ */
+.motion-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.trans-btn {
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 8px;
+    background: #2e75b6;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    /* Shorthand: property duration timing-function delay */
+    transition: background-color 0.3s ease-in-out 0s, transform 0.3s ease-in-out;
+}
+.trans-btn:hover,
+.trans-btn:focus-visible {
+    background-color: #123b5d;
+    transform: scale(1.06);
+}
+
+/* transition.html pattern: grid + place-items: center + combined rotate & scale */
+.center-transform-box {
+    width: 130px;
+    height: 110px;
+    background: steelblue;
+    color: #fff;
+    display: grid;
+    place-items: center; /* Centers both horizontally and vertically */
+    border-radius: 8px;
+    transform-origin: center; /* Pivot point */
+    transition: transform 0.5s ease;
+}
+.center-transform-box:hover {
+    transform: rotate(20deg) scale(1.2); /* Combined in ONE rule */
+}
+
+/* steps(n) timing function + translateX */
+.step-box {
+    padding: 12px 16px;
+    background: #e8893a;
+    color: #123b5d;
+    font-weight: 700;
+    border-radius: 8px;
+    transition: transform 0.8s steps(4);
+}
+.step-box:hover { transform: translateX(40px); }
+
+/* Lifting Hover Card (translateY + box-shadow) */
+.hover-card {
+    width: 220px;
+    padding: 18px;
+    background: #e6f3ff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #0002; /* 4-digit alpha hex */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-card:hover {
+    transform: translateY(-8px) skew(2deg, 0deg);
+    box-shadow: 0 12px 24px #0003;
+}
+
+/* ============================================================
+   5. @keyframes ANIMATIONS (Lecture 18)
+   Prefer animating transform & opacity (GPU-friendly; avoid width/height/top when possible)
+   ============================================================ */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-card {
+    padding: 16px;
+    background: #eaf3f8;
+    border-left: 4px solid #2e75b6;
+    border-radius: 8px;
+    /* Longhand equivalent for the key properties: */
+    animation-name: fadeInUp;
+    animation-duration: 0.6s;
+    animation-timing-function: ease-out;
+    animation-delay: 0.2s;
+    animation-iteration-count: 1;
+    animation-direction: normal;
+    animation-fill-mode: both;
+    /* Shorthand: animation: fadeInUp 0.6s ease-out 0.2s 1 normal both; */
+}
+
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+.pulse-badge {
+    display: inline-block;
+    padding: 8px 14px;
+    background: #2a9d8f;
+    color: #fff;
+    border-radius: 999px;
+    animation: pulse 1.5s ease-in-out infinite alternate;
+}
+.pulse-badge:hover {
+    animation-play-state: paused; /* Pause animation on hover (Outline L18) */
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #eee;
+    border-top-color: #2e75b6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes fillBar {
+    to { width: 75%; }
+}
+.progress-track { width: 100%; max-width: 340px; height: 12px; background: #ddd; border-radius: 999px; overflow: hidden; }
+.progress-fill  { width: 0%; height: 100%; background: #2e75b6; animation: fillBar 2s ease-out forwards; }
+
+/* ACCESSIBILITY: Respect user OS reduced-motion setting */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     WEEK 6 (Lectures 16–18): CSS Grid, Transitions, Transforms & Animations
+     ============================================================ -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 6: CSS Grid, Transitions &amp; Animations</title>
+    <link rel="stylesheet" href="css/week6.css">
+</head>
+<body>
+
+    <header>
+        <h1>Week 6: CSS Grid, Transitions, Transforms &amp; Animations</h1>
+        <p><a href="index.html">&larr; Back to Hub</a> | <a href="week7-responsive-site.html">Next: Week 7 Responsive Design &rarr;</a></p>
+    </header>
+
+    <main>
+        <section>
+            <h2>1. Grid Line Placement (<code>grid-column: 1 / 3</code>)</h2>
+            <div class="grid-line-layout">
+                <div class="gl-box gl-header">Header (grid-column: 1 / 3)</div>
+                <div class="gl-box gl-sidebar">Sidebar (200px)</div>
+                <div class="gl-box gl-main">Main (1fr)</div>
+                <div class="gl-box gl-footer">Footer (grid-column: 1 / 3)</div>
+            </div>
+
+            <h3 style="margin-top: 20px;">Named <code>grid-template-areas</code></h3>
+            <div class="grid-area-layout">
+                <div class="ga-sidebar">Sidebar (3 rows)</div>
+                <div class="ga-header">Header</div>
+                <div class="ga-main">Main Content</div>
+                <div class="ga-footer">Footer</div>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. <code>auto-fit</code> vs. <code>auto-fill</code> &amp; Photo Gallery</h2>
+            <p><strong>auto-fit (2 items):</strong> collapses empty tracks and stretches items across full row:</p>
+            <div class="grid-fit">
+                <div class="track-card">Fit 1</div>
+                <div class="track-card">Fit 2</div>
+            </div>
+            <p><strong>auto-fill (2 items):</strong> preserves empty tracks on the right:</p>
+            <div class="grid-fill">
+                <div class="track-card">Fill 1</div>
+                <div class="track-card">Fill 2</div>
+            </div>
+
+            <h3>Responsive Gallery (<code>repeat(auto-fit, minmax(200px, 1fr))</code> + <code>object-fit: cover</code>)</h3>
+            <div class="gallery">
+                <img src="images/sample.svg" alt="Gallery item 1">
+                <img src="images/sample.svg" alt="Gallery item 2">
+                <img src="images/sample.svg" alt="Gallery item 3">
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Transitions &amp; Transforms (Hover or Focus!)</h2>
+            <div class="motion-row">
+                <button class="trans-btn" type="button">Hover / Tab Button</button>
+                <div class="center-transform-box">rotate + scale<br>(place-items)</div>
+                <div class="step-box">steps(4) translateX</div>
+                <div class="hover-card">
+                    <strong>Lifting Card</strong>
+                    <p>translateY(-8px) + box-shadow</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>4. <code>@keyframes</code> Animations (Entrance, Pulse, Spinner, Progress)</h2>
+            <div class="fade-card" style="margin-bottom: 14px;">
+                <strong>fadeInUp:</strong> Runs on load using <code>animation-fill-mode: both</code>.
+            </div>
+            <div class="motion-row">
+                <span class="pulse-badge">Hover to Pause (play-state)</span>
+                <div class="spinner" aria-label="Loading spinner"></div>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

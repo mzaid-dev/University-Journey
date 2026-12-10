@@ -1,0 +1,171 @@
+/* ============================================================
+   WEEK 7 (Lectures 19–21):
+   Mobile-First Responsive Web Design, Media Queries, clamp(),
+   Fluid Containers/Images & Modular CSS Variables Architecture
+   Test in Chrome DevTools Device Toolbar: Ctrl + Shift + M
+   ============================================================ */
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    line-height: 1.6;
+}
+
+/* Fluid Container (never overflows small screens, capped at 1200px) */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* Responsive Images: prevents horizontal overflow while preserving aspect ratio */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 1. RESPONSIVE NAVIGATION (Mobile-First: hidden menu + hamburger on mobile) */
+.site-nav {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    padding: 14px 0;
+}
+.nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.brand { font-size: 1.25rem; font-weight: 700; color: #ffffff; text-decoration: none; }
+.nav-links {
+    display: none; /* Hidden on narrow mobile screens */
+    list-style: none;
+    gap: 20px;
+}
+.nav-links a { color: #ffffff; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+.hamburger {
+    display: block; /* Visible on mobile */
+    font-size: 26px;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+}
+
+/* 2. HERO SECTION (clamp() fluid typography + orientation media query) */
+.hero {
+    min-height: 45vh;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 16px;
+}
+.hero h1 {
+    /* clamp(minimum, preferred, maximum) scales smoothly without extra media queries */
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: 10px;
+}
+
+/* Orientation Media Query (Lecture 20) */
+@media (orientation: landscape) {
+    .hero { min-height: 60vh; }
+}
+
+/* 3. MOBILE-FIRST GRID (1 column default -> 2 cols >=500px -> 3 cols >=800px) */
+.section { padding: 36px 0; }
+.section h2 { color: var(--primary-color); margin-bottom: 16px; }
+
+.responsive-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Mobile default: 1 column */
+    gap: var(--spacing-md);
+}
+.grid-card {
+    background: var(--surface-color);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    border: 1px solid #d9e2ec;
+    text-align: center;
+}
+
+/* 4. FLEXBOX CARDS (flex: 1 equal-width columns on wider screens) */
+.flex-cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+.flex-card {
+    flex: 1;
+    background: var(--surface-color);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    border: 1px solid #d9e2ec;
+}
+
+/* 5. CONTACT FORM & FOOTER */
+.contact-form {
+    max-width: 520px;
+    background: var(--surface-color);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius);
+    border: 1px solid #d9e2ec;
+}
+.contact-form label { display: block; font-weight: 700; margin-bottom: 4px; }
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #b0c4d4;
+    border-radius: 6px;
+}
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.site-footer {
+    background: var(--primary-color);
+    color: #ffffff;
+    padding: 24px 0;
+    margin-top: 24px;
+}
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: space-between;
+}
+.site-footer a { color: #ffd6a3; }
+
+/* ============================================================
+   MOBILE-FIRST MEDIA QUERIES (min-width)
+   Guideline ranges: Mobile <768px | Tablet 768–1023px | Laptop 1024–1439px | Desktop 1440px+
+   NOTE: Desktop-first uses @media (max-width: ...) instead. Avoid !important!
+   ============================================================ */
+@media (min-width: 500px) {
+    .responsive-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 700px) {
+    .nav-links { display: flex; }
+    .hamburger { display: none; }
+    .flex-cards { flex-direction: row; }
+    .footer-inner { flex-direction: row; align-items: center; }
+}
+
+@media (min-width: 800px) {
+    .responsive-grid { grid-template-columns: repeat(3, 1fr); }
+}

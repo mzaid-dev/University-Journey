@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Portal - Course Enrolment</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body class="enrolment-page">
+    <header>
+        <h1>Course Enrolment</h1>
+        <p>Register your course information</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="resources.html">Learning Resources</a>
+        <a href="record.html">Academic Record</a>
+        <a href="enrolment.html">Course Enrolment</a>
+    </nav>
+
+    <section class="hero">
+        <h2>Enrolment Form</h2>
+        <p>Fill in the required information.</p>
+    </section>
+
+    <main>
+        <section>
+            <form>
+                <fieldset>
+                    <legend>Student Information</legend>
+
+                    <label for="student-name">Full Name:</label>
+                    <input type="text" id="student-name" name="student-name" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+
+                    <label for="student-id">Student ID:</label>
+                    <input type="text" id="student-id" name="student-id" required>
+
+                    <p>Study Mode:</p>
+                    <input type="radio" id="regular" name="study-mode" value="regular" required>
+                    <label for="regular">Regular</label>
+                    <input type="radio" id="evening" name="study-mode" value="evening">
+                    <label for="evening">Evening</label>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Course Information</legend>
+
+                    <label for="course">Choose Course:</label>
+                    <select id="course" name="course" required>
+                        <option value="">Select a course</option>
+                        <option value="html">HTML</option>
+                        <option value="css">CSS</option>
+                        <option value="programming">Programming</option>
+                    </select>
+
+                    <p>Learning Interests:</p>
+                    <input type="checkbox" id="web" name="interest" value="web">
+                    <label for="web">Web Development</label>
+                    <input type="checkbox" id="programming" name="interest" value="programming">
+                    <label for="programming">Programming</label>
+
+                    <label for="teacher">Preferred Teacher:</label>
+                    <input list="teachers" id="teacher" name="teacher">
+                    <datalist id="teachers">
+                        <option value="Teacher A">
+                        <option value="Teacher B">
+                        <option value="Teacher C">
+                    </datalist>
+
+                    <label for="document">Upload Document:</label>
+                    <input type="file" id="document" name="document">
+
+                    <label for="message">Additional Information:</label>
+                    <textarea id="message" name="message" rows="4"></textarea>
+                </fieldset>
+
+                <button type="submit">Submit</button>
+                <button type="reset">Clear</button>
+            </form>
+        </section>
+
+        <aside>
+            <h3>Before Submitting</h3>
+            <p>Check that your required information is filled in correctly.</p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>Contact : L1F24BSSE0462@ucp.edu.pk</p>
+        <p>&copy; 2026 Student Learning Portal</p>
+    </footer>
+</body>
+</html>

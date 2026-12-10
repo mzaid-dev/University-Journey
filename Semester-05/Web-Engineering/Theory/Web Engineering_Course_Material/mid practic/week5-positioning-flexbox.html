@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     WEEK 5 (Lectures 13–15):
+     Display, Positioning (static/relative/absolute/fixed/sticky + inset),
+     z-index Stacking Context, and Flexbox (Container + Item Properties)
+     ============================================================ -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 5: Positioning &amp; Flexbox</title>
+    <link rel="stylesheet" href="css/week5.css">
+</head>
+<body>
+
+    <nav id="top" class="navbar" aria-label="Week 5 Navigation">
+        <div class="logo">PixelCraft (Sticky Navbar)</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Hub</a></li>
+            <li><a href="#pos">Positioning</a></li>
+            <li><a href="#flex">Flexbox</a></li>
+            <li><a href="week6-grid-motion.html">Week 6 &rarr;</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>1. display: none vs. visibility: hidden</h2>
+            <div class="vis-row">
+                <div class="vis-box">Box A (Visible)</div>
+                <div class="vis-box is-display-none">Box B (display: none — space removed)</div>
+                <div class="vis-box is-vis-hidden">Box C (visibility: hidden — space kept!)</div>
+                <div class="vis-box">Box D (Notice gap left by Box C!)</div>
+            </div>
+        </section>
+
+        <section id="pos">
+            <h2>2. CSS Position Values, inset, Badge &amp; Stacking Context</h2>
+            <div class="pos-static">position: static (normal flow; top/left ignored)</div>
+            <div class="pos-relative">position: relative (shifted 8px down, 16px right; original space preserved)</div>
+
+            <div class="pos-parent">
+                <strong>position: relative parent</strong>
+                <div class="pos-absolute">position: absolute child (top:10px; right:10px)</div>
+            </div>
+
+            <div class="inset-parent">
+                <div class="inset-child"><code>position: absolute; inset: 12px;</code> fills parent minus 12px on all 4 sides.</div>
+            </div>
+
+            <div class="icon-wrapper">
+                <span class="mail-icon">&#9993;</span>
+                <span class="badge">3</span>
+            </div>
+
+            <div class="stack-demo">
+                <div class="context-low">
+                    Parent z-index: 1
+                    <div class="trapped-child">Child z-index: 9999 (trapped!)</div>
+                </div>
+                <div class="context-high">Sibling z-index: 2 (sits on top!)</div>
+            </div>
+        </section>
+
+        <section id="flex">
+            <h2>3. Flexbox Playground (order, align-self, axes, wrap)</h2>
+            <div class="flex-row-demo">
+                <div class="flex-item">Item 1</div>
+                <div class="flex-item special-item">Item 2 (order: 2, align-self: flex-end)</div>
+                <div class="flex-item">Item 3</div>
+                <div class="flex-item">Item 4</div>
+            </div>
+
+            <h3 style="margin-top: 18px;">Service Cards (flex: 1 1 15rem; flex-direction: column; margin-top: auto)</h3>
+            <div class="service-list">
+                <article class="service-card">
+                    <span class="badge">Popular</span>
+                    <h3>Portfolio</h3>
+                    <p>Short text.</p>
+                    <a href="#top">Learn more</a>
+                </article>
+                <article class="service-card">
+                    <h3>Landing Page</h3>
+                    <p>Longer description showing how <code>margin-top: auto</code> aligns all bottom links evenly across cards.</p>
+                    <a href="#top">Learn more</a>
+                </article>
+                <article class="service-card">
+                    <h3>Code Audit</h3>
+                    <p>SuperLongUnbrokenWordTestingMinWidthZeroBehaviorWithoutHorizontalOverflow.</p>
+                    <a href="#top">Learn more</a>
+                </article>
+            </div>
+
+            <h3 style="margin-top: 18px;">Dashboard Layout (flex: 0 0 200px sidebar + flex: 1 main)</h3>
+            <div class="dashboard">
+                <aside class="sidebar">Sidebar (200px fixed)</aside>
+                <div class="main-panel">Main Panel (flex: 1 takes remaining space)</div>
+            </div>
+        </section>
+    </main>
+
+    <button class="fab" type="button" title="Fixed Floating Action Button">?</button>
+    <footer class="fixed-footer">Fixed Footer (position: fixed; bottom: 0; width: 100%)</footer>
+
+</body>
+</html>

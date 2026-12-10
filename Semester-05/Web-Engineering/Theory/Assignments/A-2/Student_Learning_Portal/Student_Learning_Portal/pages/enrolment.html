@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Learning Portal - Course Enrolment</title>
+    <link rel="stylesheet" href="../CSS/style.css">
+</head>
+<body class="enrolment-page">
+    <header>
+        <h1>Course Enrolment</h1>
+        <p>Register for your semester courses</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="profile.html">Profile</a>
+        <a href="resources.html">Learning Resources</a>
+        <a href="record.html">Academic Record</a>
+        <a href="enrolment.html" class="active">Course Enrolment</a>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Semester Course Enrolment Form</h2>
+            <form action="#" method="post">
+                <fieldset><legend>Student Information</legend>
+                    <label for="student-name">Full Name:</label><input type="text" id="student-name" name="student-name" value="Muhammad Zaid" required>
+                    <label for="email">Email:</label><input type="email" id="email" name="email" value="l1f24bsse0233@ucp.edu.pk" required>
+                    <label for="student-id">Registration ID:</label><input type="text" id="student-id" name="student-id" value="L1F24BSSE0233" required>
+                </fieldset>
+                <fieldset><legend>Course Information</legend>
+                    <label for="course">Select Course to Enrol:</label>
+                    <select id="course" name="course" required><option value="">Select a course</option><option value="se312">SE-312: Web Engineering (3 Cr. Hrs)</option><option value="cs321">CS-321: Operating Systems (4 Cr. Hrs)</option><option value="cs335">CS-335: Information Security (3 Cr. Hrs)</option><option value="ai301">AI-301: Agentic AI-Driven Software Engineering (3 Cr. Hrs)</option></select>
+                    <label for="notes">Advisor Remarks / Section Preference:</label><textarea id="notes" name="notes" rows="4" placeholder="Enter preferred lab section or advisor notes..."></textarea>
+                </fieldset>
+                <button type="submit">Confirm Course Enrolment</button>
+                <button type="reset">Clear</button>
+            </form>
+        </section>
+        <aside><h3>Before Submitting</h3><p>Check your registration information and course selection before submitting.</p></aside>
+    </main>
+
+    <footer>
+        <p>Contact: l1f24bsse0233@ucp.edu.pk</p>
+        <p>&copy; 2026 BS Software Engineering Student Learning Portal</p>
+    </footer>
+</body>
+</html>

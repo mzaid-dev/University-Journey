@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     WEEK 7 (Lectures 19–21): Complete Modular Responsive Website
+     Stylesheet load order: 1) reset.css  2) variables.css  3) week7.css
+     ============================================================ -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 7: Complete Responsive Website</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/week7.css">
+</head>
+<body>
+
+    <nav class="site-nav" aria-label="Responsive Navigation">
+        <div class="container nav-inner">
+            <a class="brand" href="index.html">ResponsiveWeb</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Hub</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#cards">Plans</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="cp-ecommerce.html">CP Task</a></li>
+            </ul>
+            <button class="hamburger" type="button" aria-label="Menu">&#9776;</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div>
+            <h1>Responsive Web Design (clamp + Media Queries)</h1>
+            <p>Resize your browser or press <strong>Ctrl+Shift+M</strong> in Chrome DevTools to inspect 1 &rarr; 2 &rarr; 3 columns.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="section" id="services">
+            <div class="container">
+                <h2>Services Grid (1 col &rarr; 2 cols @500px &rarr; 3 cols @800px)</h2>
+                <div class="responsive-grid">
+                    <div class="grid-card">Service 1</div>
+                    <div class="grid-card">Service 2</div>
+                    <div class="grid-card">Service 3</div>
+                    <div class="grid-card">Service 4</div>
+                    <div class="grid-card">Service 5</div>
+                    <div class="grid-card">Service 6</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="cards">
+            <div class="container">
+                <h2>Equal-Width Flexbox Cards + Responsive Image</h2>
+                <div class="flex-cards">
+                    <article class="flex-card">
+                        <h3>Fluid Image</h3>
+                        <img src="images/sample.svg" alt="Fluid responsive graphic">
+                        <p>Uses <code>max-width: 100%; height: auto;</code> so it never overflows.</p>
+                    </article>
+                    <article class="flex-card">
+                        <h3>CSS Variables</h3>
+                        <p>Defined in <code>css/variables.css</code> using <code>:root</code> and reused via <code>var(--...)</code>.</p>
+                    </article>
+                    <article class="flex-card">
+                        <h3>Mobile-First</h3>
+                        <p>Base CSS targets mobile; <code>min-width</code> media queries enhance tablet &amp; desktop.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="container">
+                <h2>Contact Form</h2>
+                <form class="contact-form" action="#" method="post">
+                    <label for="c-name">Your Name</label>
+                    <input type="text" id="c-name" name="name" required>
+                    <label for="c-msg">Message</label>
+                    <textarea id="c-msg" name="message" rows="3" required></textarea>
+                    <button class="btn" type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Week 7 Responsive Architecture</p>
+            <p><a href="index.html">Back to Hub</a> | <a href="cp-ecommerce.html">CP E-Commerce Task &rarr;</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,299 @@
+/* Student Learning Portal: shared styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #263746;
+    background-color: #f2f5f8;
+}
+
+header {
+    padding: 34px 20px 30px;
+    text-align: center;
+    color: white;
+    background-color: #16324f;
+    border-bottom: 5px solid #36a3a5;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 36px;
+    letter-spacing: 0.3px;
+}
+
+header p {
+    margin: 0;
+    color: #d5e3ed;
+    font-size: 17px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px 16px;
+    background-color: #214563;
+}
+
+nav a {
+    display: block;
+    padding: 9px 15px;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+nav a:hover,
+nav a:focus,
+nav a.active {
+    color: #ffffff;
+    background-color: #317d86;
+}
+
+main {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    width: 92%;
+    max-width: 1120px;
+    margin: 32px auto;
+}
+
+main section,
+main aside {
+    min-width: 0;
+    padding: 26px;
+    background-color: #ffffff;
+    border: 1px solid #d9e1e8;
+    border-top: 4px solid #36a3a5;
+    border-radius: 7px;
+    box-shadow: 0 4px 12px rgba(22, 50, 79, 0.08);
+}
+
+main section {
+    flex: 3;
+}
+
+main aside {
+    flex: 1;
+}
+
+h2,
+h3,
+h4 {
+    color: #16324f;
+    line-height: 1.3;
+}
+
+h2 {
+    margin-top: 0;
+    padding-bottom: 9px;
+    border-bottom: 1px solid #dce5eb;
+}
+
+h3 {
+    margin-top: 24px;
+}
+
+p {
+    margin-top: 0.7em;
+}
+
+a {
+    color: #176b72;
+}
+
+a:hover {
+    color: #0d454b;
+}
+
+li {
+    margin: 6px 0;
+}
+
+img,
+video,
+iframe,
+audio {
+    max-width: 100%;
+}
+
+img {
+    height: auto;
+    border: 3px solid #e0e9ed;
+    border-radius: 6px;
+}
+
+.profile-page main section img {
+    display: block;
+    width: 180px;
+    margin: 10px auto 22px;
+}
+
+figure {
+    margin: 16px 0;
+}
+
+figcaption {
+    color: #596c79;
+    font-size: 14px;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    padding: 10px;
+    color: #16324f;
+    font-weight: bold;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #d5dfe6;
+}
+
+th {
+    color: white;
+    background-color: #214563;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f1f6f8;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0 0 18px;
+    padding: 18px;
+    border: 1px solid #d5dfe6;
+    border-radius: 5px;
+}
+
+legend {
+    padding: 0 6px;
+    color: #16324f;
+    font-weight: bold;
+}
+
+form label {
+    display: block;
+    margin: 10px 0 4px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form select,
+form textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    color: #263746;
+    background-color: #ffffff;
+    border: 1px solid #bdcbd4;
+    border-radius: 4px;
+    font: inherit;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: 2px solid #36a3a5;
+}
+
+button {
+    margin: 5px 6px 5px 0;
+    padding: 10px 16px;
+    color: white;
+    background-color: #176b72;
+    border: 0;
+    border-radius: 4px;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #124f57;
+}
+
+footer {
+    padding: 18px 12px;
+    color: #e6eef4;
+    text-align: center;
+    background-color: #16324f;
+}
+
+footer p {
+    margin: 3px;
+}
+
+@media (max-width: 760px) {
+    main {
+        width: 94%;
+        margin: 22px auto;
+        flex-direction: column;
+    }
+
+    main section,
+    main aside {
+        width: 100%;
+        flex: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 25px 14px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        gap: 2px;
+        padding: 8px;
+    }
+
+    nav a {
+        padding: 8px 9px;
+        font-size: 14px;
+    }
+
+    main {
+        width: 94%;
+        margin: 16px auto;
+    }
+
+    main section,
+    main aside {
+        padding: 18px;
+    }
+
+    th,
+    td {
+        padding: 7px;
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}

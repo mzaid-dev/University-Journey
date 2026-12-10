@@ -1,0 +1,121 @@
+/* ============================================================
+   CP TASKS.DOCX (Part B): External CSS for Simple E-Commerce Website
+   Required Properties Checklist:
+   color, background-color, font-family, font-size, text-align,
+   margin, padding, border, width, border-radius, text-decoration, :hover
+   ============================================================ */
+
+/* 1. General Styling */
+body {
+    margin: 0;
+    background-color: #f4f6f8;
+    font-family: Arial, sans-serif;
+    color: #222222;
+    font-size: 16px;
+}
+
+/* 2. Header Styling */
+header {
+    background-color: #123b5d;
+    color: #ffffff;
+    text-align: center;
+    padding: 24px;
+}
+
+/* 3. Navigation Menu */
+nav {
+    background-color: #1f6e9c;
+    padding: 12px;
+    text-align: center;
+}
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+nav li {
+    display: inline-block;
+    margin: 0 12px;
+}
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* 8. Hover Effect (Bonus) */
+nav a:hover {
+    color: #ffd6a3;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+section {
+    background-color: #ffffff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+/* 4. Product Section */
+#products {
+    background-color: #eaf3f8;
+}
+.product-card {
+    background-color: #ffffff;
+    border: 1px solid #b0c4d4;
+    padding: 16px;
+    margin: 14px 0;
+    border-radius: 8px;
+    text-align: center;
+}
+.product-card img {
+    width: 150px;
+    border-radius: 6px;
+}
+
+/* 5. Button Styling */
+.cart-btn {
+    background-color: #2a9d8f;
+    color: #ffffff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+.cart-btn:hover {
+    background-color: #1e7368;
+}
+
+/* 6. Product Table Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #999999;
+}
+th, td {
+    border: 1px solid #999999;
+    padding: 10px;
+    text-align: left;
+}
+th {
+    background-color: #123b5d;
+    color: #ffffff;
+}
+
+/* 7. Footer Styling */
+footer {
+    background-color: #123b5d;
+    color: #ffffff;
+    text-align: center;
+    padding: 18px;
+}
+footer a {
+    color: #ffd6a3;
+}

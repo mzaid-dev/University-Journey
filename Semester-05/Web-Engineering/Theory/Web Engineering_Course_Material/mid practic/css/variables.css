@@ -1,0 +1,21 @@
+/* ============================================================
+   WEEK 7 (Lecture 21): CSS Custom Properties (Variables)
+   :root matches <html> so variables are available globally.
+   Use via var(--variable-name).
+   ============================================================ */
+
+:root {
+    --primary-color: #123b5d;
+    --accent-color: #2e75b6;
+    --teal-color: #2a9d8f;
+    --highlight-color: #e8893a;
+    --bg-color: #f4f6f8;
+    --surface-color: #ffffff;
+    --text-color: #172633;
+    --muted-color: #5a6a75;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --radius: 12px;
+    --font-main: Arial, Helvetica, sans-serif;
+}

@@ -1,0 +1,15 @@
+/* ============================================================
+   WEEK 4 & WEEK 7: Global CSS Reset
+   Loaded FIRST in Week 7 modular architecture:
+   1) reset.css  2) variables.css  3) style.css
+   ============================================================ */
+
+/* Universal selector + pseudo-elements:
+   border-box makes declared width/height INCLUDE padding & border */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}

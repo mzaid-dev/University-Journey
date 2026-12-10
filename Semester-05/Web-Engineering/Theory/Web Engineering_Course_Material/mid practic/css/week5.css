@@ -1,0 +1,237 @@
+/* ============================================================
+   WEEK 5 (Lectures 13–15):
+   Display, Positioning (all 5 values + inset + z-index),
+   Flexbox Container & Item Properties, Dashboard & Card Patterns
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding-bottom: 70px; /* Room for fixed footer */
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    background-color: #f3f7fa;
+    color: #172633;
+}
+
+/* STICKY NAVBAR (Lecture 13):
+   Requires top/bottom offset; fails if ancestor has overflow: hidden! */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    padding: 14px 24px;
+    background-color: #123b5d;
+    color: #ffffff;
+}
+
+.logo { font-size: 1.2rem; font-weight: 700; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.nav-links a { color: #ffffff; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+.nav-links a:focus-visible { outline: 3px solid #e8893a; outline-offset: 3px; }
+
+main { width: 92%; max-width: 1050px; margin: 20px auto; }
+section { background: #ffffff; padding: 20px; margin-bottom: 20px; border-radius: 10px; border: 1px solid #d9e2ec; }
+h2 { color: #123b5d; margin-top: 0; }
+
+/* ============================================================
+   1. display: none vs visibility: hidden
+   ============================================================ */
+.vis-row { display: flex; gap: 12px; }
+.vis-box { padding: 12px 16px; background: #2e75b6; color: #fff; border-radius: 6px; }
+.is-display-none { display: none; }        /* Removed completely; takes ZERO space */
+.is-vis-hidden   { visibility: hidden; }   /* Invisible, but layout space REMAINS reserved */
+
+/* ============================================================
+   2. POSITION PROPERTY (static, relative, absolute, fixed, sticky, inset)
+   ============================================================ */
+.pos-static {
+    position: static; /* Default normal flow; top/left have NO effect */
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #d9eaf7;
+}
+
+.pos-relative {
+    position: relative; /* Shifted from original spot; original space KEPT! */
+    top: 8px;
+    left: 16px;
+    padding: 10px;
+    margin-bottom: 20px;
+    background: #ffe5b4;
+}
+
+/* Golden Rule: position: absolute needs a non-static ancestor (position: relative)! */
+.pos-parent {
+    position: relative;
+    height: 130px;
+    padding: 14px;
+    background: #e8f5e9;
+    border: 2px solid #2a9d8f;
+    margin-bottom: 16px;
+}
+
+.pos-absolute {
+    position: absolute; /* Removed from normal flow; anchored to .pos-parent */
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+    background: #e76f51;
+    color: #fff;
+}
+
+/* inset shorthand (top right bottom left) */
+.inset-parent {
+    position: relative;
+    height: 80px;
+    background: #eaf3f8;
+    border: 1px dashed #123b5d;
+    margin-bottom: 16px;
+}
+.inset-child {
+    position: absolute;
+    inset: 12px; /* Same as top: 12px; right: 12px; bottom: 12px; left: 12px; */
+    background: rgba(31, 110, 156, 0.25);
+    padding: 8px;
+}
+
+/* Notification Badge Pattern (Lecture 13) */
+.icon-wrapper { position: relative; display: inline-block; margin-top: 8px; }
+.mail-icon { display: inline-block; padding: 12px 16px; font-size: 28px; background: #d9eaf7; border-radius: 8px; }
+.badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: crimson;
+    color: #fff;
+    text-align: center;
+    line-height: 24px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* STACKING CONTEXT & z-index TRAP:
+   .context-low has z-index: 1, so even .trapped-child with z-index: 9999
+   STILL stays underneath .context-high (z-index: 2)! */
+.stack-demo { position: relative; height: 95px; margin-top: 12px; }
+.context-low  { position: relative; z-index: 1; background: #ffe5b4; padding: 12px; width: 240px; }
+.trapped-child { position: relative; z-index: 9999; background: #e8893a; padding: 4px; }
+.context-high { position: absolute; top: 26px; left: 120px; z-index: 2; background: #123b5d; color: #fff; padding: 14px; }
+
+/* ============================================================
+   3. FLEXBOX CONTAINER & ITEM PROPERTIES (Lectures 14–15)
+   ============================================================ */
+.flex-row-demo {
+    display: flex; /* Direct children become flex items */
+    flex-direction: row; /* row | row-reverse | column | column-reverse */
+    justify-content: space-evenly; /* Main axis: flex-start | center | flex-end | space-between | space-around | space-evenly | normal | safe center */
+    align-items: center; /* Cross axis: stretch | flex-start | center | flex-end | baseline | normal */
+    flex-wrap: wrap; /* nowrap | wrap | wrap-reverse */
+    align-content: center; /* Multi-line cross-axis spacing (no effect on 1 line!) */
+    gap: 12px;
+    min-height: 130px;
+    padding: 12px;
+    background: #edf6f9;
+}
+
+.flex-item {
+    flex: 1 1 120px; /* grow=1 shrink=1 basis=120px (basis overrides width in a row!) */
+    padding: 14px;
+    text-align: center;
+    background: #2e75b6;
+    color: #fff;
+    border-radius: 6px;
+}
+
+/* order changes VISUAL order only — keyboard Tab & screen readers still follow HTML source order! */
+/* Longhand equivalents: flex-grow: 2; flex-shrink: 0; flex-basis: 150px; */
+.special-item {
+    order: 2;
+    align-self: flex-end; /* Overrides container align-items for this single item */
+    flex-grow: 2;
+    flex-shrink: 0;
+    background: #e76f51;
+}
+
+/* Service Cards with Column Flex + margin-top: auto + min-width: 0 */
+.service-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: stretch;
+}
+.service-card {
+    position: relative;
+    display: flex;
+    flex: 1 1 15rem;
+    flex-direction: column;
+    min-width: 0; /* Allows item to shrink past unbroken content/word without overflow! */
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #c9d7df;
+    border-radius: 10px;
+}
+.service-card a {
+    margin-top: auto; /* Pushes link cleanly to bottom of card regardless of text length */
+    padding-top: 12px;
+    font-weight: 700;
+    color: #1f6e9c;
+}
+
+/* Dashboard Layout: Fixed Sidebar + Fluid Main Panel */
+.dashboard { display: flex; min-height: 150px; border: 2px solid #123b5d; margin-top: 12px; }
+.sidebar { flex: 0 0 200px; padding: 16px; background: #176b87; color: #fff; } /* Never grows/shrinks */
+.main-panel { flex: 1; padding: 16px; background: #eaf3f8; min-width: 0; }     /* Takes all remaining space */
+
+/* Fixed Help Button (FAB) & Fixed Footer */
+.fab {
+    position: fixed;
+    right: 20px;
+    bottom: 65px;
+    z-index: 200;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: none;
+    background: #e76f51;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.fixed-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    background: #123b5d;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .dashboard { flex-direction: column; }
+    .sidebar { flex-basis: auto; }
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     WEEK 3 (Lectures 7–9): HTML Tables, Forms & Built-In Validation
+     ============================================================ -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Week 3 Practice: Accessible HTML Tables and Validated Forms.">
+    <title>Week 3: Tables, Forms &amp; Validation</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <style>
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        header, main, footer { max-width: 960px; margin: 0 auto 20px; }
+        header {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 20px;
+            border-radius: var(--radius);
+        }
+        header a { color: #ffd6a3; }
+        section {
+            background: #fff;
+            padding: 22px;
+            border-radius: var(--radius);
+            border: 1px solid #d9e2ec;
+            margin-bottom: 20px;
+        }
+        h2 { color: var(--primary-color); margin-bottom: 12px; }
+
+        /* Responsive Table Pattern (Lecture 7): scroll horizontally instead of dropping columns */
+        .table-wrapper { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        caption { font-weight: bold; margin-bottom: 8px; color: var(--primary-color); }
+        th, td { border: 1px solid #b0c4d4; padding: 10px; text-align: left; }
+        thead th { background: var(--primary-color); color: #fff; }
+        tfoot th, tfoot td { background: #eaf3f8; font-weight: bold; }
+
+        /* Form Layout & Validation Feedback (Lecture 8–9) */
+        fieldset {
+            border: 1px solid #b0c4d4;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        legend { font-weight: bold; color: var(--primary-color); padding: 0 6px; }
+        .form-row { margin-bottom: 12px; }
+        label { display: block; font-weight: bold; margin-bottom: 4px; }
+        label.inline { display: inline; font-weight: normal; margin-right: 12px; }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="search"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 2px solid #b0c4d4;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+        /* Native CSS Validation Pseudo-classes (Lecture 9) */
+        input:valid { border-color: #2a9d8f; }
+        input:invalid { border-color: #d9534f; }
+        input[readonly] { background: #eef3f7; }
+        input[disabled] { background: #e0e0e0; cursor: not-allowed; }
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            background: var(--primary-color);
+            cursor: pointer;
+            margin-right: 8px;
+        }
+        button[type="reset"] { background: #6c757d; }
+        button[type="button"] { background: #2a9d8f; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Week 3: HTML Tables, Forms &amp; Validation</h1>
+        <p><a href="index.html">&larr; Back to Hub</a> | <a href="week4-css-boxmodel.html">Next: Week 4 CSS &rarr;</a></p>
+    </header>
+
+    <main>
+        <!-- ============================================================
+             PART A (Lecture 7): HTML TABLES
+             RULE: Use tables ONLY for tabular data, NEVER for page layout.
+             ============================================================ -->
+        <section>
+            <h2>1. Accessible &amp; Responsive Student Marks Table</h2>
+            <!-- .table-wrapper prevents wide tables from overflowing mobile screens -->
+            <div class="table-wrapper">
+                <!-- Legacy HTML attributes like border="1" cellpadding="10" cellspacing="0" exist in learning-portal.html,
+                     but CSS border & padding are preferred in modern code. -->
+                <table>
+                    <!-- <caption> is announced first by screen readers as the table title -->
+                    <caption>Web Engineering Student Marks (colspan &amp; rowspan demo)</caption>
+                    <thead>
+                        <tr>
+                            <!-- scope="col" binds header to column; scope="row" binds header to row -->
+                            <th scope="col">ID</th>
+                            <th scope="col">Section</th>
+                            <th scope="col">Student</th>
+                            <th scope="col">HTML</th>
+                            <th scope="col">CSS</th>
+                            <th scope="col">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SE-101</td>
+                            <!-- rowspan="2" merges this cell DOWN across 2 rows -->
+                            <td rowspan="2">Morning</td>
+                            <td>Ayesha Khan</td>
+                            <td>45</td>
+                            <td>44</td>
+                            <td>89</td>
+                        </tr>
+                        <tr>
+                            <td>SE-102</td>
+                            <!-- Morning cell omitted here because rowspan="2" above covers it -->
+                            <td>Hamza Ali</td>
+                            <td>40</td>
+                            <td>42</td>
+                            <td>82</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <!-- colspan="5" merges one cell ACROSS 5 columns -->
+                            <th scope="row" colspan="5">Highest Total</th>
+                            <td>89</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             PART B (Lectures 8–9): HTML FORMS & BUILT-IN VALIDATION
+             - action: target URL ("#" for frontend classroom demo)
+             - method="get" -> puts fields in URL (good for search/filters, NOT sensitive data)
+             - method="post" -> puts fields in HTTP request body (needed for passwords/files)
+             - enctype="multipart/form-data" -> REQUIRED when uploading files (<input type="file">)
+             - NOTE: Browser validation helps usability only; ALWAYS validate again on server!
+             ============================================================ -->
+        <section>
+            <h2>2. Complete Validated University Admission Form</h2>
+            <form action="#" method="post" enctype="multipart/form-data">
+
+                <!-- <fieldset> groups related controls; <legend> gives the group title -->
+                <fieldset>
+                    <legend>readonly vs. disabled (High Exam Probability)</legend>
+
+                    <div class="form-row">
+                        <label for="app-year">Application Year (readonly)</label>
+                        <!-- readonly: user CANNOT edit, focusable, value IS SUBMITTED with form -->
+                        <input type="text" id="app-year" name="appYear" value="Fall 2026" readonly>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="app-status">Application Status (disabled)</label>
+                        <!-- disabled: greyed out, unusable, value IS NOT SUBMITTED with form -->
+                        <input type="text" id="app-status" name="appStatus" value="Pending Review" disabled>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Text, Email, Password, Tel, CNIC, Date, URL, Search &amp; Pattern Validation</legend>
+
+                    <div class="form-row">
+                        <!-- label for MUST match input id; name MUST exist or field will NOT submit -->
+                        <label for="full-name">Full Name *</label>
+                        <input type="text" id="full-name" name="fullName"
+                               placeholder="Enter full name (hint only — NOT a label!)"
+                               minlength="3" maxlength="50"
+                               autocomplete="name" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="student@example.com"
+                               autocomplete="email" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="pwd">Portal Password *</label>
+                        <input type="password" id="pwd" name="password" minlength="6" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="phone">Pakistani Mobile * (pattern: 03XXXXXXXXX)</label>
+                        <!-- Use type="tel" for phones, NEVER type="number" (number can drop leading 0) -->
+                        <input type="tel" id="phone" name="phone"
+                               placeholder="03001234567"
+                               pattern="03[0-9]{9}"
+                               title="Enter 11 digits starting with 03"
+                               autocomplete="tel" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="cnic">CNIC Pattern (12345-1234567-1)</label>
+                        <input type="text" id="cnic" name="cnic"
+                               placeholder="35202-1234567-1"
+                               pattern="[0-9]{5}-[0-9]{7}-[0-9]{1}"
+                               title="Use format 35202-1234567-1">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="dob">Date of Birth (date min/max)</label>
+                        <input type="date" id="dob" name="dob" min="1995-01-01" max="2012-12-31" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="portfolio">Portfolio URL / Search / Color / Range (other input types)</label>
+                        <input type="url" id="portfolio" name="portfolio" placeholder="https://example.com">
+                    </div>
+                    <div class="form-row">
+                        <label for="site-search">Search Keyword</label>
+                        <input type="search" id="site-search" name="query" placeholder="Search courses...">
+                    </div>
+                    <div class="form-row">
+                        <label for="theme-color" class="inline">Badge Color:</label>
+                        <input type="color" id="theme-color" name="themeColor" value="#123b5d">
+                        <label for="skill-level" class="inline">HTML Comfort (0–10):</label>
+                        <input type="range" id="skill-level" name="skillLevel" min="0" max="10" value="8">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Select, Datalist, Number (step), Radio, Checkbox, Textarea &amp; File</legend>
+
+                    <div class="form-row">
+                        <label for="program">Program Applied For * (&lt;select&gt; = fixed choices)</label>
+                        <select id="program" name="program" required>
+                            <option value="">-- Select a program --</option>
+                            <option value="bsse">BS Software Engineering</option>
+                            <option value="bscs">BS Computer Science</option>
+                            <option value="bsai">BS Artificial Intelligence</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="city">City (&lt;datalist&gt; = autocomplete suggestions; free text still allowed)</label>
+                        <input type="text" id="city" name="city" list="city-list" placeholder="Type or pick a city">
+                        <datalist id="city-list">
+                            <option value="Lahore">
+                            <option value="Islamabad">
+                            <option value="Karachi">
+                        </datalist>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="marks">Percentage * (min, max, step="0.01")</label>
+                        <input type="number" id="marks" name="marks" min="0" max="100" step="0.01" required>
+                    </div>
+
+                    <div class="form-row">
+                        <p><strong>Study Mode * (Radio buttons MUST share the same name="studyMode")</strong></p>
+                        <input type="radio" id="morning" name="studyMode" value="morning" required>
+                        <label class="inline" for="morning">Morning</label>
+                        <input type="radio" id="evening" name="studyMode" value="evening">
+                        <label class="inline" for="evening">Evening</label>
+                    </div>
+
+                    <div class="form-row">
+                        <p><strong>Interests (Checkboxes = independent selections)</strong></p>
+                        <input type="checkbox" id="chk-html" name="interestHtml" value="yes" checked>
+                        <label class="inline" for="chk-html">HTML/CSS</label>
+                        <input type="checkbox" id="chk-js" name="interestJs" value="yes">
+                        <label class="inline" for="chk-js">JavaScript</label>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="address">Postal Address * (&lt;textarea&gt; multi-line)</label>
+                        <textarea id="address" name="address" rows="3" minlength="10" maxlength="200" required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="doc">Result Card (accept limits file extensions)</label>
+                        <input type="file" id="doc" name="document" accept=".pdf,.jpg,.jpeg,.png">
+                    </div>
+                </fieldset>
+
+                <!-- ALWAYS declare type="submit | reset | button" inside forms -->
+                <button type="submit">Submit Application</button>
+                <button type="reset">Clear Form</button>
+                <button type="button" onclick="window.print()">Print Form</button>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

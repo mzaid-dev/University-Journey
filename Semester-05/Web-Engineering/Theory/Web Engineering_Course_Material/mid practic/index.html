@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     WEEK 1 & WEEK 2 (Lectures 1–6):
+     - <!DOCTYPE html> MUST be first line (triggers HTML5 Standards Mode; avoids Quirks Mode).
+     - lang="en" helps screen readers pronounce text & helps SEO.
+     - Naming convention: lowercase, hyphens, NO spaces (avoid %20), index.html auto-loads.
+     ============================================================ -->
+<html lang="en">
+<head>
+    <!-- UTF-8 supports international characters and emojis -->
+    <meta charset="UTF-8">
+    <!-- Viewport meta tag: matches layout width to device width (without this, mobile zooms out to ~980px) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta description: used by search engines in results (Week 2 / archives) -->
+    <meta name="description" content="Complete Mid-Term Practice Hub for Web Engineering Lectures 1 to 23.">
+    <!-- <title> appears ONLY on the browser tab & search results — NEVER confuse with visible <h1> -->
+    <title>Mid-Term Practice Hub | Web Engineering (Weeks 1–8)</title>
+
+    <!-- External CSS in <head> (best practice: clean HTML, cached, reusable) -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <style>
+        /* Minimal internal styling for the Hub page */
+        body {
+            font-family: var(--font-main);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            padding-bottom: 40px;
+        }
+        header {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 24px 16px;
+            text-align: center;
+        }
+        nav {
+            background: #0d2b45;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        nav a:hover { background: var(--accent-color); }
+        nav a:focus-visible { outline: 3px solid var(--highlight-color); outline-offset: 2px; }
+        main {
+            width: 92%;
+            max-width: 1050px;
+            margin: 24px auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        section, aside {
+            background: #fff;
+            padding: 20px;
+            border-radius: var(--radius);
+            border: 1px solid #d9e2ec;
+            margin-bottom: 16px;
+        }
+        h2, h3 { color: var(--primary-color); margin-bottom: 8px; }
+        ul, ol, dl { margin-left: 20px; margin-bottom: 12px; }
+        dt { font-weight: bold; margin-top: 6px; }
+        dd { margin-left: 16px; }
+        pre {
+            background: #102a43;
+            color: #f0f4f8;
+            padding: 12px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        code { font-family: Consolas, monospace; background: #eaf3f8; padding: 2px 5px; border-radius: 4px; }
+        pre code { background: transparent; padding: 0; }
+        figure { margin: 12px 0; }
+        figcaption { font-style: italic; color: var(--muted-color); font-size: 0.9rem; }
+        footer {
+            width: 92%;
+            max-width: 1050px;
+            margin: 0 auto;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 18px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+        footer a { color: #ffd6a3; }
+        @media (max-width: 760px) {
+            main { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================
+         SEMANTIC STRUCTURE (Lecture 6):
+         Skeleton: <header> -> <nav> -> <main> (<section>/<article> + <aside>) -> <footer>
+         ============================================================ -->
+    <header id="top">
+        <!-- Rule: Use ONLY ONE <h1> per page; never skip heading levels (h1 -> h2 -> h3) -->
+        <h1>Web Engineering Mid-Term Practice (Lectures 1–23)</h1>
+        <p>Syllabus-flow runnable code examples with exam-focused comments</p>
+    </header>
+
+    <!-- aria-label gives screen readers an accessible name for this landmark -->
+    <nav aria-label="Syllabus Modules Navigation">
+        <!-- Relative paths inside the same folder -->
+        <a href="index.html">W1–2: Web &amp; HTML5</a>
+        <a href="week3-tables-forms.html">W3: Tables &amp; Forms</a>
+        <a href="week4-css-boxmodel.html">W4: CSS &amp; Box Model</a>
+        <a href="week5-positioning-flexbox.html">W5: Position &amp; Flexbox</a>
+        <a href="week6-grid-motion.html">W6: Grid &amp; Animations</a>
+        <a href="week7-responsive-site.html">W7: Responsive Site</a>
+        <a href="cp-ecommerce.html">CP Task: E-Commerce</a>
+        <!-- External link: ALWAYS add rel="noopener noreferrer" when using target="_blank" -->
+        <a href="https://ucp.edu.pk" target="_blank" rel="noopener noreferrer">UCP Portal</a>
+    </nav>
+
+    <!-- Rule: ONLY ONE <main> per page; never nest two <main> elements -->
+    <main>
+        <div class="primary-column">
+
+            <!-- ==================== WEEK 1 SECTION ==================== -->
+            <section id="week1">
+                <h2>Week 1 (Lectures 1–3): Internet, Web, HTTP, URL &amp; Dev Setup</h2>
+
+                <!-- Description List (<dl>, <dt>, <dd>) — Lecture 5 -->
+                <dl>
+                    <dt>Internet vs. WWW (Road Analogy)</dt>
+                    <dd>Internet = global physical infrastructure (cables, routers, servers; carries email/SMTP, FTP, gaming, Web). WWW = linked webpages over HTTP/HTTPS on top of the Internet.</dd>
+
+                    <dt>Web Evolution Years (Memorize)</dt>
+                    <dd><strong>1969</strong> ARPANET &rarr; <strong>1983</strong> TCP/IP &rarr; <strong>1989</strong> Web proposed by Tim Berners-Lee &rarr; <strong>1991</strong> Public Web.</dd>
+
+                    <dt>Webpage vs. Website vs. Web Application</dt>
+                    <dd><strong>Webpage:</strong> 1 HTML document (e.g., About page). <strong>Website:</strong> related pages under one domain (informational/read-only). <strong>Web App:</strong> interactive task/data system (Gmail, LMS, online banking).</dd>
+
+                    <dt>Website Types</dt>
+                    <dd><strong>Static</strong> (fixed HTML/CSS), <strong>Dynamic</strong> (content from DB/user), <strong>Responsive</strong> (layout adapts to screen size), <strong>PWA</strong> (offline, push notifications, installable).</dd>
+
+                    <dt>6 Anatomy Components of a Website &amp; Career Roles</dt>
+                    <dd><strong>Components:</strong> Header, Navigation, Hero Section (banner + CTA), Main Content, Sidebar, Footer. <strong>Careers:</strong> Frontend Developer, Backend Developer, Full Stack Developer, UI/UX Designer.</dd>
+
+                    <dt>Client-Server, Domain/IP, DNS &amp; Web Hosting</dt>
+                    <dd><strong>Client</strong> (browser) requests resources; <strong>Server</strong> stores files &amp; processes requests. <strong>Domain</strong> (<code>google.com</code>) replaces numeric <strong>IP</strong> (<code>142.250.193.78</code>); <strong>DNS</strong> ("phonebook") maps Domain &rarr; IP. <strong>Web Hosting</strong> keeps site files online 24/7 (shared or cloud: AWS, Vercel, Netlify).</dd>
+
+                    <dt>HTTP Request-Response Cycle &amp; Status Codes</dt>
+                    <dd>Enter URL &rarr; DNS lookup &rarr; HTTP Request (<code>GET /index.html HTTP/1.1</code>, <code>Host: example.com</code>) &rarr; HTTP Response (<code>HTTP/1.1 200 OK</code>, <code>Content-Type: text/html</code>; separate requests for CSS/JS/images) &rarr; Status codes: <code>200</code> OK, <code>301</code> Redirect, <code>404</code> Not Found, <code>500</code> Server Error. <strong>HTTPS</strong> = HTTP + SSL/TLS encryption &amp; server auth (port <code>443</code> vs HTTP <code>80</code>; secures connection, not content truthfulness).</dd>
+
+                    <dt>MERN Stack</dt>
+                    <dd><strong>M</strong>ongoDB (Database) + <strong>E</strong>xpress.js (Backend) + <strong>R</strong>eact.js (Frontend UI) + <strong>N</strong>ode.js (Server JS runtime).</dd>
+                </dl>
+
+                <h3>Complete URL Anatomy (Slides + Notes Combined)</h3>
+                <pre><code>https://portal.example.edu.pk:443/students/results?semester=fall&amp;sec=A#grades
+└─┬──┘ └─────┬┘└──────┬─────┘ └┬─┘└──────┬───────┘└─────────┬─────────┘└──┬──┘
+protocol subdomain  domain   port     path            query string      fragment
+
+/* EXAM TRAP: #fragment jumps in-browser only — it is NEVER sent to the server! */</code></pre>
+
+                <h3>VS Code &amp; DevTools (F12)</h3>
+                <ul>
+                    <li><strong>Extensions:</strong> Live Server (auto-refresh on save), Prettier (formatting), IntelliSense, ESLint (Week 9+).</li>
+                    <li><strong>DevTools Tabs:</strong> <code>Elements</code> (temporary live HTML/CSS edits; lost on refresh), <code>Console</code> (JS errors &amp; quick math like <code>2 + 3</code>), <code>Network</code> (requests/methods/status), <code>Sources</code>.</li>
+                    <li><strong>Common Trap:</strong> File saved as <code>index.html.txt</code> instead of <code>index.html</code>, or forgot <code>Ctrl+S</code>.</li>
+                </ul>
+            </section>
+
+            <!-- ==================== WEEK 2 SECTION ==================== -->
+            <section id="week2">
+                <h2>Week 2 (Lectures 4–6): HTML Elements, Lists, Media &amp; Semantics</h2>
+
+                <!-- Element Anatomy Comment:
+                     <p class="intro">Text</p> -> Opening tag + Attribute + Content + Closing tag -->
+                <article>
+                    <h3>Heading Hierarchy (h1 to h6) &amp; Text Semantics</h3>
+                    <h4>Heading Level 4</h4>
+                    <h5>Heading Level 5</h5>
+                    <h6>Heading Level 6</h6>
+
+                    <p>
+                        HTML collapses extra spaces and line breaks inside paragraphs.
+                        <br><!-- <br> forces a single line break -->
+                        Use <strong>&lt;strong&gt;</strong> for semantic importance (vs. visual <b>&lt;b&gt;</b>),
+                        <em>&lt;em&gt;</em> for semantic emphasis (vs. visual <i>&lt;i&gt;</i>),
+                        <mark>&lt;mark&gt;</mark> to highlight, and <small>&lt;small&gt;</small> for fine print.
+                    </p>
+                    <hr><!-- <hr> thematic horizontal divider -->
+
+                    <p>Inline code tag: <code>&lt;meta charset="UTF-8"&gt;</code> and preformatted block:</p>
+                    <pre><code>Line 1 preserved
+  Line 2 indented with &lt;pre&gt;</code></pre>
+                </article>
+
+                <article>
+                    <h3>Ordered &amp; Unordered Lists + Links</h3>
+                    <ul>
+                        <li>Unordered list item (bullets — sequence does not matter)</li>
+                        <li><a href="#entities">Jump to #entities fragment on this same page</a></li>
+                    </ul>
+                    <ol>
+                        <li>Plan structure (semantic tags)</li>
+                        <li>Add styling (external CSS)</li>
+                    </ol>
+                </article>
+
+                <article>
+                    <h3>Images, Audio, Video &amp; Iframe</h3>
+                    <!-- <figure> + <figcaption> semantically links media and its caption -->
+                    <figure>
+                        <!-- Always provide descriptive alt text; use alt="" ONLY for purely decorative images -->
+                        <img src="images/sample.svg" alt="Web Engineering diagram showing HTML5, CSS3, and Responsive blocks" width="360">
+                        <figcaption>Local relative path: <code>images/sample.svg</code> (vs. external absolute URLs).</figcaption>
+                    </figure>
+
+                    <!-- Audio with <source> and fallback text (controls adds play/pause UI) -->
+                    <p><strong>Audio Control Demo:</strong></p>
+                    <audio controls>
+                        <source src="media/intro.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element (add media/intro.mp3 to play).
+                    </audio>
+
+                    <!-- Video with <source> and fallback text -->
+                    <p><strong>Video Control Demo:</strong></p>
+                    <video controls width="360">
+                        <source src="media/demo.mp4" type="video/mp4">
+                        Your browser does not support the video element (add media/demo.mp4 to play).
+                    </video>
+
+                    <!-- <iframe> embeds external pages/videos (include title for accessibility) -->
+                    <p><strong>Iframe Embed Example:</strong></p>
+                    <iframe width="360" height="200"
+                        src="https://www.youtube.com/embed/c8GDVIrWzKg"
+                        title="Web Engineering Video Tutorial"
+                        allowfullscreen>
+                    </iframe>
+                </article>
+
+                <article id="entities">
+                    <h3>HTML Entities</h3>
+                    <p>
+                        Less-than: <code>&amp;lt;</code> &rarr; &lt; |
+                        Greater-than: <code>&amp;gt;</code> &rarr; &gt; |
+                        Ampersand: <code>&amp;amp;</code> &rarr; &amp; |
+                        Copyright: <code>&amp;copy;</code> &rarr; &copy; |
+                        Non-breaking&nbsp;space: <code>&amp;nbsp;</code>
+                    </p>
+                </article>
+            </section>
+        </div>
+
+        <!-- <aside>: supporting/indirectly related content (sidebar, quick links) -->
+        <aside aria-label="Quick Exam Notes">
+            <h2>Quick Exam Rules</h2>
+            <ul>
+                <li><strong>HTML = structure</strong>, not a programming language (no loops/logic).</li>
+                <li><code>&lt;title&gt;</code> = tab text; <code>&lt;h1&gt;</code> = visible heading.</li>
+                <li>Use <code>../index.html</code> when linking up from a <code>pages/</code> subfolder.</li>
+                <li>Avoid vague link text like "click here".</li>
+                <li>Prefer semantic tags over generic <code>&lt;div&gt;</code> for SEO &amp; screen readers.</li>
+            </ul>
+            <h3>Next Practice Page</h3>
+            <p><a href="week3-tables-forms.html">Go to Week 3: Tables &amp; Forms &rarr;</a></p>
+        </aside>
+    </main>
+
+    <footer>
+        <!-- <address> semantically marks contact details -->
+        <address>
+            Contact: <a href="mailto:student@example.com">student@example.com</a> | University of Central Punjab
+        </address>
+        <p>&copy; 2026 Web Engineering Mid-Term Practice | <a href="#top">Back to top</a></p>
+    </footer>
+
+    <!-- Best practice: place <script> at end of <body> so HTML renders before JS executes (Week 9+) -->
+    <!-- <script src="js/script.js"></script> -->
+</body>
+</html>

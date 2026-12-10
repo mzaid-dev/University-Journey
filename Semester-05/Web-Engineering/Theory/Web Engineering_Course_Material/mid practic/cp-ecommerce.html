@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     CP TASKS.DOCX (Part A + Part B + Bonus): Simple E-Commerce Website
+     Complete exam-ready solution using semantic HTML + external css/cp-style.css
+     ============================================================ -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Tech Store</title>
+    <link rel="stylesheet" href="css/cp-style.css">
+</head>
+<body>
+
+    <header id="home">
+        <h1>Campus Tech Store</h1>
+        <p>Affordable electronics &amp; study gear for university students</p>
+        <!-- Bonus: search bar -->
+        <input type="search" placeholder="Search products..." aria-label="Search products">
+    </header>
+
+    <nav aria-label="Store Navigation">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="index.html">Back to Hub</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section id="about">
+            <h2>Welcome to Campus Tech Store</h2>
+            <p>
+                We provide laptops, headphones, mechanical keyboards, and accessories for students.
+                <strong>Limited Time Promo: Students get 20% off with university ID!</strong>
+            </p>
+        </section>
+
+        <section>
+            <h2>Product Categories</h2>
+            <ul>
+                <li>Laptops &amp; Tablets</li>
+                <li>Audio &amp; Headphones</li>
+                <li>Keyboards &amp; Mice</li>
+                <li>Study Accessories</li>
+            </ul>
+        </section>
+
+        <section id="products">
+            <h2>Featured Products</h2>
+
+            <article class="product-card">
+                <img src="images/sample.svg" alt="Wireless Study Headphones">
+                <h3>Wireless Study Headphones</h3>
+                <p>Noise-isolating over-ear headphones with 30-hour battery life.</p>
+                <p><strong>Price: Rs. 6,500</strong></p>
+                <a class="cart-btn" href="#products">Add to Cart</a>
+            </article>
+
+            <article class="product-card">
+                <img src="images/sample.svg" alt="Compact Mechanical Keyboard">
+                <h3>Compact Mechanical Keyboard</h3>
+                <p>Tactile switches designed for long coding sessions.</p>
+                <p><strong>Price: Rs. 8,200</strong></p>
+                <a class="cart-btn" href="#products">Add to Cart</a>
+            </article>
+
+            <article class="product-card">
+                <img src="images/sample.svg" alt="Ergonomic Laptop Stand">
+                <h3>Ergonomic Laptop Stand</h3>
+                <p>Foldable aluminum stand for better posture during labs.</p>
+                <p><strong>Price: Rs. 3,100</strong></p>
+                <a class="cart-btn" href="#products">Add to Cart</a>
+            </article>
+        </section>
+
+        <section>
+            <h2>Product Comparison</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Product Name</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Availability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Wireless Study Headphones</td>
+                        <td>Audio &amp; Headphones</td>
+                        <td>Rs. 6,500</td>
+                        <td>In Stock</td>
+                    </tr>
+                    <tr>
+                        <td>Compact Mechanical Keyboard</td>
+                        <td>Keyboards &amp; Mice</td>
+                        <td>Rs. 8,200</td>
+                        <td>In Stock</td>
+                    </tr>
+                    <tr>
+                        <td>Ergonomic Laptop Stand</td>
+                        <td>Study Accessories</td>
+                        <td>Rs. 3,100</td>
+                        <td>Limited Stock</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Special Offers</h2>
+            <ul>
+                <li><strong>Bundle Discount: Buy Keyboard + Stand for Rs. 9,999!</strong></li>
+                <li><strong>Free Campus Delivery on orders above Rs. 5,000!</strong></li>
+            </ul>
+        </section>
+
+        <!-- Bonus: Customer Order Inquiry Form -->
+        <section>
+            <h2>Quick Order Inquiry</h2>
+            <form action="#" method="post">
+                <label for="cust-name">Name:</label>
+                <input type="text" id="cust-name" name="customerName" required>
+                <label for="cust-email">Email:</label>
+                <input type="email" id="cust-email" name="customerEmail" required>
+                <button class="cart-btn" type="submit">Request Quote</button>
+            </form>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Email: <a href="mailto:store@example.com">store@example.com</a> | Phone: 0300-1234567</p>
+            <p>Partner University: <a href="https://ucp.edu.pk" target="_blank" rel="noopener">Visit UCP</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Campus Tech Store</p>
+    </footer>
+
+</body>
+</html>

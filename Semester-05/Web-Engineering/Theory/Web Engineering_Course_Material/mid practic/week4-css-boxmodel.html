@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     WEEK 4 (Lectures 10–12 + Quick Recap CSS):
+     Demonstrates Inline, Internal & External CSS, Selectors,
+     Cascade, Colors, Opacity, Borders, Outline, Box Model, Units
+     ============================================================ -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 4: CSS Fundamentals &amp; Box Model</title>
+
+    <!-- Method 3: External CSS (BEST PRACTICE) -->
+    <link rel="stylesheet" href="css/week4.css">
+
+    <!-- Method 2: Internal CSS (<style> in <head>) -->
+    <style>
+        .internal-demo {
+            border-left: 5px solid #e8893a;
+            padding: 10px;
+            background-color: #fffaf0;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="page-header">
+            <h1>Week 4: CSS Fundamentals, Outline &amp; Box Model</h1>
+            <p><a href="index.html">&larr; Back to Hub</a> | <a href="week5-positioning-flexbox.html">Next: Week 5 Positioning &amp; Flexbox &rarr;</a></p>
+        </header>
+
+        <!-- 1. Inclusion Methods & Specificity -->
+        <section class="panel">
+            <h2>1. Inclusion Methods, Selectors &amp; Specificity</h2>
+            <p class="internal-demo">Styled via <strong>Internal CSS</strong> (<code>&lt;style&gt;</code> in <code>&lt;head&gt;</code>).</p>
+            <!-- Method 1: Inline CSS (highest priority among normal author rules) -->
+            <p id="spec-id" class="spec-class spec-text" style="color: purple; font-weight: bold;">
+                Specificity check: Element &lt; Class &lt; ID &lt; Inline style="" (Inline wins &rarr; purple!).
+            </p>
+            <p class="cascade-tie">Equal specificity tie-breaker: the LATER rule in CSS wins (darkorange).</p>
+            <p class="pseudo-note">This uses <code>::before</code> pseudo-element generated content.</p>
+            <ul class="nth-list">
+                <li>Item 1</li>
+                <li>Item 2</li>
+                <li>Item 3 (:nth-child(3n) highlighted)</li>
+                <li>Item 4</li>
+                <li>Item 5</li>
+                <li>Item 6 (:nth-child(3n) highlighted)</li>
+            </ul>
+        </section>
+
+        <!-- 2. Typography, Opacity Trap & Backgrounds -->
+        <section class="panel">
+            <h2>2. Typography, Colors, Opacity Trap &amp; Backgrounds</h2>
+            <p class="typo-demo">Justified uppercase italic typography with letter-spacing and unitless line-height.</p>
+            <div class="opacity-trap">opacity: 0.4 fades BOTH background AND child text (hard to read!).</div>
+            <div class="alpha-good">rgb(31 110 156 / 40%) fades ONLY the background — text stays sharp!</div>
+            <div class="hero-bg" style="margin-top: 12px;">
+                Layered <code>linear-gradient</code> + <code>url()</code> background with <code>background-size: cover</code> and <code>no-repeat</code>.
+            </div>
+        </section>
+
+        <!-- 3. All 8 Border Styles & CSS Outline -->
+        <section class="panel">
+            <h2>3. All 8 Border Styles &amp; CSS Outline</h2>
+            <div class="border-grid">
+                <div class="b-box b-dotted">dotted</div>
+                <div class="b-box b-dashed">dashed</div>
+                <div class="b-box b-solid">solid</div>
+                <div class="b-box b-double">double</div>
+                <div class="b-box b-groove">groove</div>
+                <div class="b-box b-ridge">ridge</div>
+                <div class="b-box b-inset">inset</div>
+                <div class="b-box b-outset">outset</div>
+            </div>
+            <div class="outline-demo">
+                <strong>CSS Outline:</strong> Drawn <em>outside</em> the crimson border using <code>outline-offset: 6px</code>. Takes zero box-model space.
+            </div>
+        </section>
+
+        <!-- 4. Box Sizing Calculation -->
+        <section class="panel">
+            <h2>4. Box Model: content-box (344px) vs. border-box (300px)</h2>
+            <div class="content-box-demo">
+                <strong>content-box:</strong> width 300px + 40px padding + 4px border = <strong>344px rendered width!</strong>
+            </div>
+            <div class="border-box-demo">
+                <strong>border-box:</strong> width 300px INCLUDES padding &amp; border = <strong>300px rendered width!</strong>
+            </div>
+        </section>
+
+        <!-- 5. Display, Overflow & Units -->
+        <section class="panel">
+            <h2>5. Display, Overflow &amp; CSS Units</h2>
+            <div class="disp-block">display: block (full width, new line)</div>
+            <p>Text with <span class="disp-inline">display: inline</span> flowing inside.</p>
+            <div class="inline-block-row">
+                <div class="disp-ib">inline-block 1</div>
+                <div class="disp-ib">inline-block 2</div>
+            </div>
+
+            <h3 style="margin-top: 16px;">Overflow Values</h3>
+            <div class="overflow-row">
+                <div class="ov-box ov-visible"><strong>visible:</strong> Extra text spills outside the fixed 70px box boundary so you can see it overflow!</div>
+                <div class="ov-box ov-hidden"><strong>hidden:</strong> Extra text beyond 70px is clipped cleanly and cannot be scrolled.</div>
+                <div class="ov-box ov-scroll"><strong>scroll:</strong> Scrollbars always shown even if text fits.</div>
+                <div class="ov-box ov-auto"><strong>auto:</strong> Scrollbar appears only when content overflows the 70px box.</div>
+            </div>
+
+            <div class="em-parent" style="margin-top: 18px;">
+                Parent 20px: <span class="em-child">1.5em = 30px (compounds)</span> | <span class="rem-child">1.5rem = 24px (root)</span>
+            </div>
+            <div class="ch-box">max-width: 24ch (~24 zeros)</div>
+            <div class="cm-box">width: 6cm (physical unit)</div>
+        </section>
+    </div>
+
+</body>
+</html>

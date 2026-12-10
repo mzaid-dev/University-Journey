@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple CSS Grid Layout</title>
+
+  <style>
+    .container {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      grid-template-rows: 80px 300px 70px;
+      gap: 10px;
+    }
+
+    .header {
+      grid-column: 1 / 3;
+      background-color: steelblue;
+    }
+
+    .sidebar {
+   
+      background-color: orange;
+    }
+
+    .main {
+        
+      background-color: lightgreen;
+    }
+
+    .footer {
+       grid-column: 1 / 3;
+      background-color: tomato;
+    }
+
+    .container div {
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-family: Arial;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">Header</div>
+    <div class="sidebar">Sidebar</div>
+    <div class="main">Main Content</div>
+    <div class="footer">Footer</div>
+  </div>
+</body>
+</html>

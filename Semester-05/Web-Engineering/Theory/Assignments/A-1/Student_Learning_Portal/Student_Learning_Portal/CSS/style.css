@@ -1,0 +1,139 @@
+/* Shared CSS file for all portal pages */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #222222;
+}
+
+header {
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+nav {
+    padding: 12px;
+    text-align: center;
+    background-color: #222222;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    padding: 20px;
+    text-align: center;
+    background-color: white;
+}
+
+main {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+section, aside {
+    padding: 15px;
+    background-color: white;
+    border: 1px solid #dddddd;
+}
+
+main section {
+    flex: 3;
+}
+
+aside {
+    flex: 1;
+}
+
+footer {
+    padding: 12px;
+    text-align: center;
+    color: white;
+    background-color: #222222;
+}
+
+img, video, iframe {
+    max-width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    font-weight: bold;
+    padding: 10px;
+}
+
+th, td {
+    border: 1px solid #777777;
+    padding: 8px;
+    text-align: left;
+}
+
+form label {
+    display: inline-block;
+    margin-top: 8px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form select,
+form textarea {
+    display: block;
+    width: 95%;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+button {
+    padding: 8px 14px;
+    margin-top: 10px;
+}
+
+/* Different page colours */
+.home-page header, .home-page .hero {
+    background-color: #355a9b;
+}
+
+.profile-page header, .profile-page .hero {
+    background-color: #148c5a;
+}
+
+.resources-page header, .resources-page .hero {
+    background-color: #925615;
+}
+
+.record-page header, .record-page .hero {
+    background-color: #573a89;
+}
+
+.enrolment-page header, .enrolment-page .hero {
+    background-color: #9f2b42;
+}
+
+@media (max-width: 600px) {
+    main {
+        display: block;
+    }
+
+    aside {
+        margin-top: 15px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
